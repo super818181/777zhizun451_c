@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <base href="http://x-d-y-3-s.oss-cn-hangzhou.aliyuncs.com"/>
+    <link rel="stylesheet" type="text/css" href="http://language-pdd.oss-accelerate.aliyuncs.com/pdd.css">
+    <link rel="icon" href="data:image/ico;base64,aWNv">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title></title>
+    <script type="text/javascript">
+        var _thost = 'http://' + window.location.host;
+        var pathArr = window.location.pathname.split("/");
+        if (pathArr.length == 3 && pathArr[1] != "") {
+            if (pathArr[1].search(".html") != -1) {
+
+            } else {
+                _thost = 'http://' + window.location.host + "/" + pathArr[1];
+            }
+        }
+        var _tt = new Date().getTime();
+ document.write('<script type="text/javascript" src="http://language-pdd.oss-accelerate.aliyuncs.com/zhi45154ssdzun/config.js?v=' + _tt + '"> <\/script>');
+    </script>
+
+    <script type="text/javascript" src="/files/js/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="/files/js/rem.js"></script>
+    <script type="text/javascript" src="/files/js/vue_z.js"></script>
+    <script type="text/javascript" src="/files/js/vue-resource.min.js"></script>
+    <script type="text/javascript" src="/js/load.js?v=123"></script>
+    <script type="text/javascript" src="/pdd2/login.js?v=123"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, 'Hiragino Sans GB', 'Microsoft YaHei', 微软雅黑, Arial, sans-serif;
+            cursor: default;
+            margin: 0 auto;
+            background-color: #f0f1f5;
+            height: 100%;
+            max-width: 768px;
+            color: #000;
+            font-size: 0.32rem;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        input {
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: #848484;
+        }
+
+        ul, li, h1, h2, dl, dt, dd, a, div, p, dd, dt, dl {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        a, a:visited {
+            text-decoration: none;
+        }
+
+        img {
+            border: 0;
+        }
+
+        li {
+            list-style-type: none;
+        }
+
+        .f-cb:after {
+            display: block;
+            visibility: hidden;
+            clear: both;
+            height: 0;
+            overflow: hidden;
+            content: '.';
+        }
+
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        .phoneFrame, .userFrame, .setPassword {
+            position: absolute;
+            z-index: 99;
+            width: 90%;
+            min-height: 300px;
+            top: 55%;
+            left: 50%;
+            -webkit-transform: translate(-50%, -65%);
+            transform: translate(-50%, -65%);
+            background-color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            opacity: 1;
+            padding: 0.8rem 0 0.8rem 0;
+        }
+
+        .phoneFrame {
+            opacity: 0;
+            left: 150%;
+        }
+
+        .setPassword {
+            opacity: 0;
+            left: -150%;
+        }
+
+        .closeBtn {
+            position: absolute;
+            z-index: 99;
+            width: 0.8rem;
+            top: -3%;
+            left: 92%;
+            display: none;
+        }
+
+        .title {
+            font-size: 0.4rem;
+            padding-bottom: 0.5rem;
+            word-wrap: break-word;
+            word-break: break-all;
+            color: #000;
+            background-color: white;
+        }
+
+        .input input {
+            line-height: normal;
+            padding: 10px 10px;
+            height: 1rem;
+            border-style: solid;
+            border-width: 1px;
+            border-radius: 0.1rem;
+            border-color: rgb(240, 240, 240);
+            font-size: 0.3rem;
+            -webkit-appearance: none;
+            background-color: rgb(240, 240, 240);
+            box-sizing: border-box;
+            width: 100%;
+            vertical-align: middle;
+        }
+
+        .item {
+            margin: 0 auto 0.5rem auto;
+            width: 86%;
+        }
+
+        .item .label {
+            float: left;
+            color: #000;
+            width: 30%;
+            font-size: 0.32rem;
+            line-height: 1rem;
+        }
+
+        .item .input {
+            float: right;
+            width: 68%;
+        }
+
+        .enterBtn {
+            width: 90%;
+            line-height: 1.2rem;
+            border-radius: 0.1rem;
+            font-size: 0.36rem;
+            background-color: rgb(64, 112, 251);
+            color: #fff;
+            margin: 0.8rem auto 0 auto;
+        }
+
+        .backBtn {
+            width: 50%;
+            position: absolute;
+            left: 50%;
+            bottom: 5%;
+            margin-left: -25%;
+            opacity: 0;
+            text-align: center;
+            color: #fff;
+            font-size: 0.34rem;
+            line-height: 1.2rem;
+            border-radius: 0.1rem;
+            background-color: #6d7dd4;
+        }
+
+        .codeBtn {
+            width: 30%;
+            float: right;
+            background-color: rgb(64, 112, 251);
+            font-size: 0.28rem;
+            border-radius: 0.1rem;
+            line-height: 1rem;
+            color: white;
+        }
+
+        .codeBtn.cur {
+            background: #ccc;
+        }
+
+        .clearShowBtn {
+            margin-top: 2vh;
+            margin-right: 6vw;
+            width: 48%;
+            float: right;
+            text-align: right;
+            font-size: 0.36rem;
+            color: rgb(64, 112, 251);
+            text-decoration: underline;
+        }
+
+        .wxShowBtn {
+            margin-top: 2vh;
+            margin-right: 6vw;
+            width: 20vw;
+            float: left;
+            text-align: right;
+            font-size: 0.36rem;
+            color: rgb(64, 112, 251);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div id='app'>
+    <div class="userFrame">
+        <img src="/files/images/activity/common_close.png" class='closeBtn'>
+        <div class="title pdd00549"></div>
+
+        <div class='item f-cb'>
+            <div class='label pdd00550'></div>
+            <div class='input'><input placeholder="输入账号" v-model="account"></div>
+        </div>
+
+        <div class='item f-cb'>
+            <div class='label pdd00551'></div>
+            <div class='input'><input placeholder="输入密钥" v-model="passWord"></div>
+        </div>
+
+        <div v-if="isShowTip" style="color: red;">{{tipText}}</div>
+        <div class='enterBtn' @click='enterBtn'>提交</div>
+        <div class='wxShowBtn' @click='enterWxBtn'>微信进入</div>
+        <div class='clearShowBtn' @click='clearLogin'>清理缓存</div>
+    </div>
+
+    <div class='phoneFrame'>
+        <img src="/files/images/activity/common_close.png" class='closeBtn'>
+        <div class="title">手机登录</div>
+
+        <div class='item f-cb'>
+            <div class='input' style='float:left;'><input placeholder="输入11位手机号" v-model="phoneNum"></div>
+            <div class='codeBtn' v-show="show" @click='codeBtn'>发送验证码</div>
+            <div class='codeBtn cur' v-show="!show" class="count">{{count}} s</div>
+        </div>
+        <div class='item f-cb'>
+            <div class='input' style='width:100%;'><input placeholder="输入验证码" v-model="codeNum"></div>
+        </div>
+        <div v-if="isShowTip" style="color: red;">{{tipText}}</div>
+        <div class='enterBtn pdd00552' @click='enterBtn_phone'></div>
+    </div>
+    <div class='setPassword'>
+        <img src="/files/images/activity/common_close.png" class='closeBtn'>
+        <div class="title">手机登录</div>
+
+        <div class='item f-cb'>
+            <div class='input' style='float:left;'><input placeholder="输入11位手机号" v-model="phoneNum"></div>
+            <div class='codeBtn' v-show="show" @click='codeBtn'>发送验证码</div>
+            <div class='codeBtn cur' v-show="!show" class="count">{{count}} s</div>
+        </div>
+        <div class='item f-cb'>
+            <div class='input' style='width:100%;'><input placeholder="输入验证码" v-model="codeNum"></div>
+        </div>
+        <div class='item f-cb'>
+            <div class='label'>登录密码：</div>
+            <div class='input'><input placeholder="登录密码" v-model="passWord_phone"></div>
+        </div>
+        <div class='item f-cb'>
+            <div class='label'>再次确认：</div>
+            <div class='input'><input placeholder="再次确认" v-model="passWord_phone_en"></div>
+        </div>
+        <div v-if="isShowTip" style="color: red;">{{tipText}}</div>
+        <div class='enterBtn' @click='enterBtn_phone2'>确认修改</div>
+    </div>
+
+    <div class='backBtn' @click='backBtn'>返回</div>
+</div>
+<script type="text/javascript" src="/pdd2/login_init.js?v=123"></script>
+</body>
+</html>
